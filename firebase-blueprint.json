@@ -1,0 +1,219 @@
+{
+  "entities": {
+    "CloudNote": {
+      "title": "CloudNote",
+      "description": "User-authored discussion note or bookmarked topic synced to Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "title": {
+          "type": "string",
+          "description": "Note or bookmark title (1-200 chars)."
+        },
+        "content": {
+          "type": "string",
+          "description": "Note body or key takeaways (0-10000 chars)."
+        },
+        "topicId": {
+          "type": "string",
+          "description": "Optional associated discussion topic ID."
+        },
+        "categoryName": {
+          "type": "string",
+          "description": "Optional discussion category label."
+        },
+        "bookmarked": {
+          "type": "boolean",
+          "description": "Whether this item is marked as a priority bookmark."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "content", "bookmarked", "createdAt", "updatedAt"]
+    },
+    "CloudIdea": {
+      "title": "CloudIdea",
+      "description": "Structured Viksit Bharat 2047 development idea proposal.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the development idea (1-200 chars)."
+        },
+        "sector": {
+          "type": "string",
+          "description": "Target development sector (1-120 chars)."
+        },
+        "problem": {
+          "type": "string",
+          "description": "Existing problem statement (1-3000 chars)."
+        },
+        "solution": {
+          "type": "string",
+          "description": "Proposed innovative solution (1-4000 chars)."
+        },
+        "methodology": {
+          "type": "string",
+          "description": "Implementation methodology (0-3000 chars)."
+        },
+        "estimatedCost": {
+          "type": "string",
+          "description": "Estimated resources and cost (0-500 chars)."
+        },
+        "expectedBenefits": {
+          "type": "string",
+          "description": "Expected measurable benefits (0-3000 chars)."
+        },
+        "socialEnvImpact": {
+          "type": "string",
+          "description": "Social and environmental impact (0-3000 chars)."
+        },
+        "timeline": {
+          "type": "string",
+          "description": "Implementation timeline (0-500 chars)."
+        },
+        "visionContribution": {
+          "type": "string",
+          "description": "Contribution towards Viksit Bharat 2047 (0-3000 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "sector", "problem", "solution", "createdAt", "updatedAt"]
+    },
+    "DiscussionRoom": {
+      "title": "DiscussionRoom",
+      "description": "Live online group discussion room for Viksit Bharat 2047 topics.",
+      "type": "object",
+      "properties": {
+        "creatorId": {
+          "type": "string",
+          "description": "UID of the user who created the room."
+        },
+        "roomCode": {
+          "type": "string",
+          "description": "Short shareable room join code."
+        },
+        "topicTitle": {
+          "type": "string",
+          "description": "Discussion topic title."
+        },
+        "categoryName": {
+          "type": "string",
+          "description": "Discussion category."
+        },
+        "moderatorName": {
+          "type": "string",
+          "description": "Display name of the room moderator."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "ended"],
+          "description": "Current room lifecycle state."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list of participant UIDs (max 25)."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Configured session duration in minutes."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Optional discussion summary written by moderator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["creatorId", "roomCode", "topicTitle", "categoryName", "moderatorName", "status", "memberUids", "durationMinutes", "createdAt", "updatedAt"]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Contribution posted inside a live online discussion room.",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "description": "Parent discussion room document ID."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "UID of the message author."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Display name of the author."
+        },
+        "stance": {
+          "type": "string",
+          "enum": ["for", "against", "neutral", "moderator"],
+          "description": "Discussion stance badge."
+        },
+        "body": {
+          "type": "string",
+          "description": "Message text content (1-2000 chars)."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Denormalized member UIDs matching the parent room."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["roomId", "authorId", "authorName", "stance", "body", "memberUids", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/CloudNote" },
+      "description": "Per-user cloud-synced discussion notes and bookmarks."
+    },
+    "/users/{userId}/ideas/{ideaId}": {
+      "schema": { "$ref": "#/entities/CloudIdea" },
+      "description": "Per-user cloud-synced Viksit Bharat 2047 idea proposals."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/DiscussionRoom" },
+      "description": "Live online group discussion rooms."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomMessage" },
+      "description": "Discussion contributions inside an online discussion room."
+    }
+  }
+}

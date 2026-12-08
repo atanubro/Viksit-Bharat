@@ -1,0 +1,6 @@
+{
+  "name": "Viksit Bharat 2047",
+  "description": "Multilingual group discussion, debate, speech preparation, competition management, quiz, and AI dialogue platform for Viksit Bharat 2047.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
